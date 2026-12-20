@@ -32,10 +32,6 @@ main(void)
 
   printf("===c0 observation finished ===\n");
 
-  /*
-   * c0-2:
-   * Ask the kernel to print the current process's page table.
-   */
 
   printf("\n");
   if(vmprint() < 0){
