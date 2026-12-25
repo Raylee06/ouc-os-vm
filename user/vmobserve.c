@@ -9,9 +9,15 @@ main(void)
   int local_var = 456;
 
   printf("\n===OUC===c1: address analysis ===\n");
-  printf("TODO: <vmobserve.c> fix address analysis\n");
-  // TODO: c1-1: address analysis:VA\VPN[2]\VPN[1]\VPN[0]\offset
-  printf("stack address : 0x%lx\n", (uint64)&local_var);
+  
+uint64 va=(uint64)&local_var;
+int vpn2=(va>>30)&0x1ff;
+int vpn1=(va>>21)&0x1ff;
+int vpn0=(va>>12)&0x1ff;
+printf("stack address : 0x%lx VPN[2] : %d VPN[1] : %d VPN[0] : %d\n",va,vpn2,vpn1,vpn0);
+printf("offset : 0x%lx\n",va&0xfff);
+
+
 
   printf("\n===OUC===c1: address analysis Done ===\n");
 

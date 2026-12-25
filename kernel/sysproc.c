@@ -124,6 +124,17 @@ sys_vmprint(void)
 uint64
 sys_vmlookup(void)
 {
-    //struct proc *p = myproc(); 
-    return 0;
+  struct proc*p=myproc();
+  uint64 va;
+  argaddr(0,&va);
+  pte_t*pte=walk(p->pagetable,va,0);
+  if(pte==0||(*pte&PTE_V)==0){
+    printf("=== OUC uvmlookup === query VA : 0x%lx VA 0x%lx: not mapped\n",va,va);
+    return -1;
+  }
+  uint64 pa=PTE2PA(*pte),offset=va&(PGSIZE-1);
+  printf("=== OUC uvmlookup === query VA : 0x%lx VA : 0x%lx PTE : 0x%lx PA page : 0x%lx\n",va,va,(uint64)*pte,pa);
+  printf("offset : 0x%lx PA : 0x%lx\n",offset,pa+offset);
+  return 0;
 }
+
